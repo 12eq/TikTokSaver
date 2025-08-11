@@ -25,36 +25,51 @@ export default function Home() {
   };
 
   return (
-    <div className={`min-h-screen ${isRTL ? 'font-arabic' : 'font-inter'} bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 overflow-x-hidden`}>
+    <div className={`min-h-screen ${isRTL ? 'font-arabic' : 'font-inter'} bg-gradient-to-br from-indigo-950 via-purple-950 to-pink-950 overflow-x-hidden relative`}>
       
-      {/* Animated Background */}
+      {/* Enhanced Animated Background */}
       <div className="fixed inset-0 z-0">
-        {/* Moving gradient orbs */}
-        <div className="absolute top-20 left-10 w-72 h-72 bg-gradient-to-r from-pink-500 to-violet-500 rounded-full opacity-20 blur-3xl animate-pulse-slow"></div>
-        <div className="absolute top-40 right-20 w-80 h-80 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full opacity-15 blur-3xl animate-float animation-delay-1000"></div>
-        <div className="absolute bottom-20 left-1/3 w-96 h-96 bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full opacity-10 blur-3xl animate-pulse-slow animation-delay-2000"></div>
-        <div className="absolute top-1/2 right-10 w-64 h-64 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full opacity-20 blur-3xl animate-float animation-delay-3000"></div>
+        {/* Primary gradient meshes */}
+        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-indigo-900/30 via-purple-900/20 to-pink-900/30"></div>
         
-        {/* Grid pattern overlay */}
-        <div className="absolute inset-0 opacity-40" style={{
-          backgroundImage: `url("data:image/svg+xml,<svg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'><g fill='none' fill-rule='evenodd'><g fill='%23ffffff' fill-opacity='0.02'><circle cx='30' cy='30' r='1'/></g></g></svg>")`
+        {/* Floating orbs with enhanced animations */}
+        <div className="absolute top-10 left-10 w-96 h-96 bg-gradient-to-r from-pink-500/30 to-violet-600/30 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div className="absolute top-32 right-16 w-80 h-80 bg-gradient-to-r from-cyan-400/25 to-blue-600/25 rounded-full blur-3xl animate-float animation-delay-1000"></div>
+        <div className="absolute bottom-16 left-1/4 w-72 h-72 bg-gradient-to-r from-emerald-400/20 to-teal-600/20 rounded-full blur-3xl animate-pulse-slow animation-delay-2000"></div>
+        <div className="absolute top-1/3 right-8 w-64 h-64 bg-gradient-to-r from-yellow-400/25 to-orange-500/25 rounded-full blur-3xl animate-float animation-delay-3000"></div>
+        <div className="absolute bottom-32 right-1/3 w-88 h-88 bg-gradient-to-r from-rose-500/20 to-pink-600/20 rounded-full blur-3xl animate-pulse-slow animation-delay-4000"></div>
+        
+        {/* Subtle grid pattern */}
+        <div className="absolute inset-0 opacity-20" style={{
+          backgroundImage: `url("data:image/svg+xml,<svg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'><g fill='none' fill-rule='evenodd'><g fill='%23ffffff' fill-opacity='0.03'><circle cx='40' cy='40' r='2'/></g></g></svg>")`
         }}></div>
+        
+        {/* Gradient overlay for depth */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-black/10"></div>
       </div>
 
-      {/* Floating Navbar */}
-      <nav className="fixed top-6 left-1/2 transform -translate-x-1/2 z-50">
-        <div className="neo-glass rounded-full px-8 py-4">
-          <div className={`flex items-center space-x-6 ${isRTL ? 'space-x-reverse' : ''}`}>
-            {/* Logo */}
-            <div className="flex items-center space-x-3 rtl:space-x-reverse">
-              <div className="w-10 h-10 bg-gradient-to-r from-pink-500 to-violet-500 rounded-full flex items-center justify-center">
-                <FaTiktok className="text-white text-lg" />
+      {/* Enhanced Floating Navbar */}
+      <nav className="fixed top-8 left-1/2 transform -translate-x-1/2 z-50 w-full max-w-4xl px-6">
+        <div className="neo-glass rounded-3xl px-8 py-5 shadow-2xl border border-white/20">
+          <div className={`flex items-center justify-between ${isRTL ? 'flex-row-reverse' : ''}`}>
+            {/* Enhanced Logo Section */}
+            <div className="flex items-center space-x-4 rtl:space-x-reverse">
+              <div className="relative">
+                <div className="w-14 h-14 bg-gradient-to-br from-pink-500 via-purple-500 to-violet-600 rounded-2xl flex items-center justify-center shadow-lg">
+                  <FaTiktok className="text-white text-xl" />
+                </div>
+                <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-400 rounded-full border-2 border-white animate-pulse"></div>
               </div>
-              <span className="text-white font-bold text-lg hidden md:block">{t('app.title')}</span>
+              <div className="hidden sm:block">
+                <h1 className="text-white font-bold text-xl bg-gradient-to-r from-white via-purple-200 to-pink-200 bg-clip-text text-transparent">
+                  {t('app.title')}
+                </h1>
+                <p className="text-gray-300 text-sm">{t('app.subtitle')}</p>
+              </div>
             </div>
             
-            {/* Navigation Items */}
-            <div className={`flex items-center space-x-4 ${isRTL ? 'space-x-reverse' : ''}`}>
+            {/* Navigation Controls */}
+            <div className={`flex items-center space-x-3 ${isRTL ? 'space-x-reverse' : ''}`}>
               <LanguageToggle />
               <ThemeToggle />
             </div>
@@ -63,19 +78,45 @@ export default function Home() {
       </nav>
 
       {/* Main Content */}
-      <main className="relative z-10 pt-32 px-6 pb-12">
-        {/* Hero Section */}
-        <div className="max-w-4xl mx-auto text-center mb-16">
-          <div className="mb-8">
-            <div className="inline-block neo-glass rounded-full p-8 mb-6">
-              <Download className="w-20 h-20 text-transparent bg-gradient-to-r from-pink-500 to-violet-500 bg-clip-text" />
+      <main className="relative z-10 pt-40 px-6 pb-16">
+        {/* Enhanced Hero Section */}
+        <div className="max-w-6xl mx-auto text-center mb-20">
+          <div className="mb-12">
+            {/* Hero Icon with Animation */}
+            <div className="relative inline-block mb-8">
+              <div className="neo-glass rounded-3xl p-10 transform hover:scale-105 transition-all duration-500">
+                <div className="relative">
+                  <Download className="w-24 h-24 text-transparent bg-gradient-to-br from-pink-400 via-purple-500 to-violet-600 bg-clip-text drop-shadow-lg" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-pink-400/20 to-violet-600/20 rounded-full blur-xl"></div>
+                </div>
+              </div>
+              {/* Floating particles */}
+              <div className="absolute top-2 right-2 w-3 h-3 bg-pink-400 rounded-full animate-ping"></div>
+              <div className="absolute bottom-4 left-4 w-2 h-2 bg-violet-400 rounded-full animate-pulse animation-delay-1000"></div>
             </div>
-            <h1 className="text-6xl md:text-7xl font-black text-transparent bg-gradient-to-r from-white via-purple-200 to-white bg-clip-text mb-6 leading-tight">
-              {t('hero.title')}
+            
+            <h1 className="text-7xl md:text-8xl font-black mb-8 leading-none">
+              <span className="text-transparent bg-gradient-to-r from-white via-pink-200 via-purple-200 to-violet-200 bg-clip-text drop-shadow-2xl">
+                {t('hero.title')}
+              </span>
             </h1>
-            <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+            
+            <p className="text-2xl md:text-3xl text-gray-200 max-w-4xl mx-auto leading-relaxed font-light">
               {t('hero.description')}
             </p>
+            
+            {/* Stats or Features Pills */}
+            <div className="flex flex-wrap justify-center gap-4 mt-12">
+              <div className="neo-glass rounded-full px-6 py-3">
+                <span className="text-white font-semibold">✨ No Watermarks</span>
+              </div>
+              <div className="neo-glass rounded-full px-6 py-3">
+                <span className="text-white font-semibold">🚀 HD Quality</span>
+              </div>
+              <div className="neo-glass rounded-full px-6 py-3">
+                <span className="text-white font-semibold">🔒 100% Free</span>
+              </div>
+            </div>
           </div>
         </div>
 

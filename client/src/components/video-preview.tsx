@@ -10,7 +10,7 @@ export function VideoPreview({ videoInfo }: VideoPreviewProps) {
   const { t } = useLanguage();
   
   // Check if this is demo data
-  const isDemoMode = videoInfo.title === "TikTok Demo Video" || videoInfo.author === "Demo User";
+  const isDemoMode = videoInfo.title.includes("Demo") || videoInfo.author === "Demo User" || videoInfo.author === "Demo Mode";
 
   const formatDuration = (seconds: number) => {
     const mins = Math.floor(seconds / 60);

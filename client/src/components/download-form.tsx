@@ -26,11 +26,19 @@ export function DownloadForm({ onVideoProcessed }: DownloadFormProps) {
       queryClient.invalidateQueries({ queryKey: ['/api/video-info'] });
     },
     onError: (error: any) => {
-      toast({
-        title: "API Notice",
-        description: t('error.processing'),
-        variant: "default"
-      });
+      if (error?.response?.status === 402) {
+        toast({
+          title: "API Setup Required",
+          description: "Please configure your RapidAPI key for TikTok services",
+          variant: "destructive"
+        });
+      } else {
+        toast({
+          title: "Using Demo Mode",
+          description: t('error.processing'),
+          variant: "default"
+        });
+      }
     }
   });
 
