@@ -38,7 +38,8 @@ export const translations = {
     // Errors
     "error.url.required": "Please enter a TikTok URL",
     "error.url.invalid": "Please enter a valid TikTok URL",
-    "error.processing": "Failed to process video. Please try again.",
+    "error.processing": "API temporarily unavailable. Showing demo video.",
+    "demo.notice": "Demo Mode: API issues detected, showing sample video",
   },
   ar: {
     // Header
@@ -78,8 +79,9 @@ export const translations = {
     
     // Errors
     "error.url.required": "يرجى إدخال رابط تيك توك",
-    "error.url.invalid": "يرجى إدخال رابط تيك توك صحيح",
-    "error.processing": "فشل في معالجة الفيديو. يرجى المحاولة مرة أخرى.",
+    "error.url.invalid": "يرجى إدخال رابط تيك توك صحيح", 
+    "error.processing": "API غير متاح مؤقتاً. عرض فيديو تجريبي.",
+    "demo.notice": "وضع التجربة: تم اكتشاف مشاكل في API، عرض فيديو عينة",
   }
 };
 

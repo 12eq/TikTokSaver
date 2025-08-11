@@ -8,6 +8,9 @@ interface VideoPreviewProps {
 
 export function VideoPreview({ videoInfo }: VideoPreviewProps) {
   const { t } = useLanguage();
+  
+  // Check if this is demo data
+  const isDemoMode = videoInfo.title === "TikTok Demo Video" || videoInfo.author === "Demo User";
 
   const formatDuration = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
@@ -27,6 +30,11 @@ export function VideoPreview({ videoInfo }: VideoPreviewProps) {
 
   return (
     <div className="neo-glass rounded-3xl p-8 animate-fade-in">
+      {isDemoMode && (
+        <div className="bg-yellow-500/20 border border-yellow-500/50 rounded-2xl p-4 mb-6 text-center">
+          <p className="text-yellow-200 font-medium">{t('demo.notice')}</p>
+        </div>
+      )}
       <h3 className="text-3xl font-bold text-white mb-8 text-center">
         {t('preview.title')}
       </h3>

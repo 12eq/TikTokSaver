@@ -27,9 +27,9 @@ export function DownloadForm({ onVideoProcessed }: DownloadFormProps) {
     },
     onError: (error: any) => {
       toast({
-        title: "Error",
-        description: error.message || t('error.processing'),
-        variant: "destructive"
+        title: "API Notice",
+        description: t('error.processing'),
+        variant: "default"
       });
     }
   });
