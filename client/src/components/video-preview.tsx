@@ -26,57 +26,69 @@ export function VideoPreview({ videoInfo }: VideoPreviewProps) {
   };
 
   return (
-    <div className="glass rounded-3xl p-8 animate-fade-in">
-      <h3 className="text-2xl font-bold text-white mb-6">
+    <div className="neo-glass rounded-3xl p-8 animate-fade-in">
+      <h3 className="text-3xl font-bold text-white mb-8 text-center">
         {t('preview.title')}
       </h3>
       
-      <div className="grid md:grid-cols-2 gap-6">
+      <div className="grid lg:grid-cols-2 gap-8">
         {/* Video Thumbnail */}
-        <div className="relative">
+        <div className="relative group">
           <img
             src={videoInfo.thumbnail}
             alt="Video Thumbnail"
-            className="w-full aspect-[9/16] object-cover rounded-2xl shadow-2xl"
+            className="w-full aspect-[9/16] object-cover rounded-3xl shadow-2xl group-hover:scale-[1.02] transition-transform duration-300"
             onError={(e) => {
               const target = e.target as HTMLImageElement;
               target.src = 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600';
             }}
           />
-          <div className="absolute inset-0 bg-black/20 rounded-2xl flex items-center justify-center">
-            <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
-              <Play className="w-6 h-6 text-white ml-1" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-3xl flex items-center justify-center">
+            <div className="w-20 h-20 bg-white/10 rounded-full flex items-center justify-center backdrop-blur-sm hover:bg-white/20 transition-colors cursor-pointer">
+              <Play className="w-8 h-8 text-white ml-1" />
             </div>
           </div>
         </div>
 
         {/* Video Info */}
-        <div className="space-y-4">
-          <div>
-            <h4 className="text-white font-semibold mb-2">{videoInfo.title}</h4>
-            <div className="space-y-2 text-white/80">
-              <p><strong>{t('preview.duration')}</strong> {formatDuration(videoInfo.duration)}</p>
-              <p><strong>{t('preview.quality')}</strong> {videoInfo.quality}</p>
-              <p><strong>{t('preview.size')}</strong> {videoInfo.size} MB</p>
-              <p><strong>{t('preview.author')}</strong> {videoInfo.author}</p>
+        <div className="space-y-6">
+          <div className="neo-glass rounded-2xl p-6">
+            <h4 className="text-white font-bold text-xl mb-4">{videoInfo.title}</h4>
+            <div className="grid grid-cols-2 gap-4 text-white/80">
+              <div className="flex items-center space-x-2">
+                <span className="w-2 h-2 bg-green-400 rounded-full"></span>
+                <span><strong>{t('preview.duration')}</strong> {formatDuration(videoInfo.duration)}</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <span className="w-2 h-2 bg-blue-400 rounded-full"></span>
+                <span><strong>{t('preview.quality')}</strong> {videoInfo.quality}</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <span className="w-2 h-2 bg-purple-400 rounded-full"></span>
+                <span><strong>{t('preview.size')}</strong> {videoInfo.size} MB</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <span className="w-2 h-2 bg-pink-400 rounded-full"></span>
+                <span><strong>{t('preview.author')}</strong> {videoInfo.author}</span>
+              </div>
             </div>
           </div>
 
           {/* Download Options */}
-          <div className="space-y-3">
+          <div className="space-y-4">
             <button
               onClick={() => handleDownload(videoInfo.downloadUrl, `tiktok-${videoInfo.id}.mp4`)}
-              className="w-full py-3 px-6 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-semibold rounded-xl transition-all duration-300 transform hover:scale-[1.02] flex items-center justify-center space-x-2 rtl:space-x-reverse"
+              className="w-full py-4 px-6 bg-gradient-to-r from-emerald-500 via-green-500 to-emerald-500 hover:from-emerald-600 hover:via-green-600 hover:to-emerald-600 text-white font-bold text-lg rounded-2xl transition-all duration-300 transform hover:scale-[1.02] flex items-center justify-center space-x-3 rtl:space-x-reverse shadow-lg hover:shadow-xl"
             >
-              <Download className="w-4 h-4" />
+              <Download className="w-5 h-5" />
               <span>{t('preview.download.hd')}</span>
             </button>
             
             <button
               onClick={() => handleDownload(videoInfo.downloadUrl, `tiktok-audio-${videoInfo.id}.mp3`)}
-              className="w-full py-3 px-6 bg-gradient-to-r from-indigo-500 to-indigo-600 hover:from-indigo-600 hover:to-indigo-700 text-white font-semibold rounded-xl transition-all duration-300 transform hover:scale-[1.02] flex items-center justify-center space-x-2 rtl:space-x-reverse"
+              className="w-full py-4 px-6 bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-500 hover:from-indigo-600 hover:via-purple-600 hover:to-indigo-600 text-white font-bold text-lg rounded-2xl transition-all duration-300 transform hover:scale-[1.02] flex items-center justify-center space-x-3 rtl:space-x-reverse shadow-lg hover:shadow-xl"
             >
-              <Music className="w-4 h-4" />
+              <Music className="w-5 h-5" />
               <span>{t('preview.download.audio')}</span>
             </button>
           </div>

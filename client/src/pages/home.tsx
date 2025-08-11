@@ -25,108 +25,122 @@ export default function Home() {
   };
 
   return (
-    <div className={`min-h-screen ${isRTL ? 'font-arabic' : 'font-inter'} bg-slate-50 dark:bg-slate-900 transition-all duration-300 overflow-x-hidden`}>
+    <div className={`min-h-screen ${isRTL ? 'font-arabic' : 'font-inter'} bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 overflow-x-hidden`}>
       
-      {/* Dynamic Background */}
+      {/* Animated Background */}
       <div className="fixed inset-0 z-0">
-        <div className="absolute inset-0 gradient-bg opacity-90"></div>
-        <div className="absolute inset-0 bg-gradient-to-br from-purple-500/20 via-transparent to-emerald-500/20"></div>
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse-slow"></div>
-        <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl animate-pulse-slow animation-delay-1000"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl animate-float"></div>
+        {/* Moving gradient orbs */}
+        <div className="absolute top-20 left-10 w-72 h-72 bg-gradient-to-r from-pink-500 to-violet-500 rounded-full opacity-20 blur-3xl animate-pulse-slow"></div>
+        <div className="absolute top-40 right-20 w-80 h-80 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full opacity-15 blur-3xl animate-float animation-delay-1000"></div>
+        <div className="absolute bottom-20 left-1/3 w-96 h-96 bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full opacity-10 blur-3xl animate-pulse-slow animation-delay-2000"></div>
+        <div className="absolute top-1/2 right-10 w-64 h-64 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full opacity-20 blur-3xl animate-float animation-delay-3000"></div>
+        
+        {/* Grid pattern overlay */}
+        <div className="absolute inset-0 opacity-40" style={{
+          backgroundImage: `url("data:image/svg+xml,<svg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'><g fill='none' fill-rule='evenodd'><g fill='%23ffffff' fill-opacity='0.02'><circle cx='30' cy='30' r='1'/></g></g></svg>")`
+        }}></div>
       </div>
 
-      {/* Header */}
-      <header className="relative z-10 p-6">
-        <div className="max-w-5xl mx-auto">
-          {/* Main Header Bar */}
-          <div className="glass rounded-3xl p-6 mb-6">
-            <div className="flex justify-between items-center">
-              {/* Logo/Title */}
-              <div className={`flex items-center space-x-4 ${isRTL ? 'space-x-reverse' : ''}`}>
-                <div className="w-16 h-16 glass rounded-3xl flex items-center justify-center shadow-lg">
-                  <FaTiktok className="text-2xl text-white" />
-                </div>
-                <div>
-                  <h1 className="text-white font-bold text-2xl">{t('app.title')}</h1>
-                  <p className="text-white/80 text-base">{t('app.subtitle')}</p>
-                </div>
+      {/* Floating Navbar */}
+      <nav className="fixed top-6 left-1/2 transform -translate-x-1/2 z-50">
+        <div className="neo-glass rounded-full px-8 py-4">
+          <div className={`flex items-center space-x-6 ${isRTL ? 'space-x-reverse' : ''}`}>
+            {/* Logo */}
+            <div className="flex items-center space-x-3 rtl:space-x-reverse">
+              <div className="w-10 h-10 bg-gradient-to-r from-pink-500 to-violet-500 rounded-full flex items-center justify-center">
+                <FaTiktok className="text-white text-lg" />
               </div>
-
-              {/* Primary Controls */}
-              <div className={`flex items-center space-x-4 ${isRTL ? 'space-x-reverse' : ''}`}>
-                <LanguageToggle />
-                <ThemeToggle />
-              </div>
+              <span className="text-white font-bold text-lg hidden md:block">{t('app.title')}</span>
             </div>
-          </div>
-          
-          {/* Secondary Menu Bar */}
-          <div className="glass rounded-3xl p-4">
-            <div className="flex justify-center items-center">
-              <div className={`flex space-x-3 ${isRTL ? 'space-x-reverse' : ''}`}>
-                {/* Social Links with enhanced glass effect */}
-                <a
-                  href="https://tiktok.com/@247z_"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="glass rounded-2xl p-4 text-white hover:bg-white/30 transition-all duration-300 hover:scale-110 hover:shadow-xl flex items-center space-x-2 rtl:space-x-reverse group"
-                >
-                  <FaTiktok className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" />
-                  <span className="font-medium">@247z_</span>
-                </a>
-                <a
-                  href="https://instagram.com/247z_"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="glass rounded-2xl p-4 text-white hover:bg-white/30 transition-all duration-300 hover:scale-110 hover:shadow-xl flex items-center space-x-2 rtl:space-x-reverse group"
-                >
-                  <FaInstagram className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" />
-                  <span className="font-medium">@247z_</span>
-                </a>
-              </div>
+            
+            {/* Navigation Items */}
+            <div className={`flex items-center space-x-4 ${isRTL ? 'space-x-reverse' : ''}`}>
+              <LanguageToggle />
+              <ThemeToggle />
             </div>
           </div>
         </div>
-      </header>
+      </nav>
 
       {/* Main Content */}
-      <main className="relative z-10 px-6 pb-12">
-        <div className="max-w-2xl mx-auto">
-          
-          {/* Hero Section */}
-          <div className="text-center mb-12">
-            <div className="inline-block glass rounded-3xl p-6 mb-8 animate-float">
-              <Download className="w-16 h-16 text-white mb-4 mx-auto" />
+      <main className="relative z-10 pt-32 px-6 pb-12">
+        {/* Hero Section */}
+        <div className="max-w-4xl mx-auto text-center mb-16">
+          <div className="mb-8">
+            <div className="inline-block neo-glass rounded-full p-8 mb-6">
+              <Download className="w-20 h-20 text-transparent bg-gradient-to-r from-pink-500 to-violet-500 bg-clip-text" />
             </div>
-            <h2 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
+            <h1 className="text-6xl md:text-7xl font-black text-transparent bg-gradient-to-r from-white via-purple-200 to-white bg-clip-text mb-6 leading-tight">
               {t('hero.title')}
-            </h2>
-            <p className="text-xl text-white/80 mb-8 leading-relaxed">
+            </h1>
+            <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
               {t('hero.description')}
             </p>
           </div>
+        </div>
 
-          {/* Download Form */}
-          <DownloadForm onVideoProcessed={handleVideoProcessed} />
+        {/* Download Section */}
+        <div className="max-w-2xl mx-auto mb-16">
+          <div className="neo-glass rounded-3xl p-8">
+            <DownloadForm onVideoProcessed={handleVideoProcessed} />
+          </div>
+        </div>
 
-          {/* Video Preview */}
-          {videoInfo && (
-            <div id="video-preview">
-              <VideoPreview videoInfo={videoInfo} />
-            </div>
-          )}
+        {/* Video Preview */}
+        {videoInfo && (
+          <div id="video-preview" className="max-w-4xl mx-auto mb-16">
+            <VideoPreview videoInfo={videoInfo} />
+          </div>
+        )}
 
-          {/* Features Section */}
+        {/* Features Grid */}
+        <div className="max-w-6xl mx-auto">
           <FeaturesSection />
+        </div>
+
+        {/* Social Links Section */}
+        <div className="max-w-2xl mx-auto mt-16">
+          <div className="neo-glass rounded-3xl p-8">
+            <h3 className="text-2xl font-bold text-white text-center mb-6">تابعنا على وسائل التواصل</h3>
+            <div className={`flex justify-center space-x-4 ${isRTL ? 'space-x-reverse' : ''}`}>
+              <a
+                href="https://tiktok.com/@247z_"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center space-x-3 rtl:space-x-reverse neo-glass rounded-2xl p-6 text-white hover:scale-105 transition-all duration-300 group"
+              >
+                <div className="w-12 h-12 bg-gradient-to-r from-pink-500 to-red-500 rounded-full flex items-center justify-center">
+                  <FaTiktok className="text-xl text-white group-hover:scale-110 transition-transform" />
+                </div>
+                <div>
+                  <p className="font-bold">TikTok</p>
+                  <p className="text-gray-300 text-sm">@247z_</p>
+                </div>
+              </a>
+              <a
+                href="https://instagram.com/247z_"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center space-x-3 rtl:space-x-reverse neo-glass rounded-2xl p-6 text-white hover:scale-105 transition-all duration-300 group"
+              >
+                <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
+                  <FaInstagram className="text-xl text-white group-hover:scale-110 transition-transform" />
+                </div>
+                <div>
+                  <p className="font-bold">Instagram</p>
+                  <p className="text-gray-300 text-sm">@247z_</p>
+                </div>
+              </a>
+            </div>
+          </div>
         </div>
       </main>
 
       {/* Footer */}
       <footer className="relative z-10 mt-16 pb-8">
-        <div className="max-w-4xl mx-auto px-6">
-          <div className="glass rounded-2xl p-6 text-center">
-            <p className="text-white/70">{t('footer.copyright')}</p>
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <div className="neo-glass rounded-2xl p-6">
+            <p className="text-gray-400">{t('footer.copyright')}</p>
           </div>
         </div>
       </footer>

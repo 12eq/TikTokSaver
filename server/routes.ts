@@ -24,7 +24,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       // Call RapidAPI to get video info
-      const rapidApiKey = process.env.RAPIDAPI_KEY || "7f18671d8amsh500c211bcfc01c0p1bfdeejsn2cc2f76c8d1a";
+      const rapidApiKey = "7f18671d8amsh500c211bcfc01c0p1bfdeejsn2cc2f76c8d1a";
       
       const response = await fetch("https://tiktok-scraper7.p.rapidapi.com/", {
         method: "POST",

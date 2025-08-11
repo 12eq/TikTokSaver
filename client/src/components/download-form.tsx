@@ -69,50 +69,48 @@ export function DownloadForm({ onVideoProcessed }: DownloadFormProps) {
   };
 
   return (
-    <div className="glass rounded-3xl p-8 mb-8">
-      <form onSubmit={handleSubmit} className="space-y-6">
-        <div>
-          <label className="block text-white/90 font-semibold mb-3 text-lg">
-            {t('form.url.label')}
-          </label>
-          <div className="relative">
-            <input
-              type="url"
-              value={url}
-              onChange={(e) => setUrl(e.target.value)}
-              placeholder={t('form.url.placeholder')}
-              className={`w-full px-6 py-4 rounded-2xl glass border-0 text-white placeholder-white/60 text-lg focus:outline-none focus:ring-2 focus:ring-emerald-400 transition-all duration-300 ${isRTL ? 'pr-12' : 'pl-12'}`}
-              disabled={downloadMutation.isPending}
-            />
-            <button
-              type="button"
-              onClick={handlePaste}
-              className={`absolute top-1/2 transform -translate-y-1/2 text-white/60 hover:text-white transition-colors ${isRTL ? 'right-4' : 'left-4'}`}
-            >
-              <Clipboard className="w-4 h-4" />
-            </button>
-          </div>
+    <form onSubmit={handleSubmit} className="space-y-6">
+      <div>
+        <label className="block text-white/90 font-semibold mb-4 text-xl">
+          {t('form.url.label')}
+        </label>
+        <div className="relative">
+          <input
+            type="url"
+            value={url}
+            onChange={(e) => setUrl(e.target.value)}
+            placeholder={t('form.url.placeholder')}
+            className={`w-full px-6 py-5 rounded-2xl neo-glass border-0 text-white placeholder-white/50 text-lg focus:outline-none focus:ring-2 focus:ring-purple-400 transition-all duration-300 ${isRTL ? 'pr-12' : 'pl-12'}`}
+            disabled={downloadMutation.isPending}
+          />
+          <button
+            type="button"
+            onClick={handlePaste}
+            className={`absolute top-1/2 transform -translate-y-1/2 text-white/50 hover:text-white transition-colors ${isRTL ? 'right-4' : 'left-4'}`}
+          >
+            <Clipboard className="w-5 h-5" />
+          </button>
         </div>
+      </div>
 
-        <button
-          type="submit"
-          disabled={downloadMutation.isPending}
-          className="w-full py-4 px-8 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-bold text-lg rounded-2xl transition-all duration-300 transform hover:scale-[1.02] focus:outline-none focus:ring-4 focus:ring-emerald-400/50 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2 rtl:space-x-reverse"
-        >
-          {downloadMutation.isPending ? (
-            <>
-              <Loader2 className="w-5 h-5 animate-spin" />
-              <span>{t('form.processing')}</span>
-              <span className="loading-dots"></span>
-            </>
-          ) : (
-            <>
-              <Download className="w-5 h-5" />
-              <span>{t('form.download.button')}</span>
-            </>
-          )}
-        </button>
-      </form>
-    </div>
+      <button
+        type="submit"
+        disabled={downloadMutation.isPending}
+        className="w-full py-5 px-8 bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 hover:from-purple-700 hover:via-pink-700 hover:to-purple-700 text-white font-bold text-xl rounded-2xl transition-all duration-300 transform hover:scale-[1.02] focus:outline-none focus:ring-4 focus:ring-purple-400/50 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-3 rtl:space-x-reverse shadow-lg hover:shadow-xl"
+      >
+        {downloadMutation.isPending ? (
+          <>
+            <Loader2 className="w-6 h-6 animate-spin" />
+            <span>{t('form.processing')}</span>
+            <div className="loading-dots"></div>
+          </>
+        ) : (
+          <>
+            <Download className="w-6 h-6" />
+            <span>{t('form.download.button')}</span>
+          </>
+        )}
+      </button>
+    </form>
   );
 }

@@ -26,16 +26,16 @@ export function FeaturesSection() {
   ];
 
   return (
-    <div className="grid md:grid-cols-3 gap-6 mt-12">
+    <div className="grid md:grid-cols-3 gap-8 mt-16">
       {features.map((feature, index) => (
-        <div key={index} className="glass rounded-2xl p-6 text-center">
-          <div className={`w-16 h-16 bg-gradient-to-r ${feature.gradient} rounded-2xl flex items-center justify-center mx-auto mb-4`}>
-            <feature.icon className="w-6 h-6 text-white" />
+        <div key={index} className="neo-glass rounded-3xl p-8 text-center hover:scale-105 transition-all duration-300 group">
+          <div className={`w-20 h-20 bg-gradient-to-r ${feature.gradient} rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
+            <feature.icon className="w-8 h-8 text-white" />
           </div>
-          <h3 className="text-white font-bold text-lg mb-2">
+          <h3 className="text-white font-bold text-xl mb-4">
             {t(feature.titleKey)}
           </h3>
-          <p className="text-white/70">
+          <p className="text-gray-300 leading-relaxed">
             {t(feature.descriptionKey)}
           </p>
         </div>
