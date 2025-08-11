@@ -18,8 +18,10 @@ Your TikTok downloader is now properly organized for Replit static deployment:
 
 1. **Go to Deployments tab** in your Replit project
 2. **Select "Static" deployment type**
-3. **Set Public Directory to:** `/` (root directory)
+3. **Set Public Directory to:** `/public` (NOT the root directory)
 4. **Click Deploy**
+
+⚠️ **IMPORTANT:** The public directory must be set to `/public` where the index.html file is located, not the root directory `/`.
 
 ## Features Included:
 - ✅ Google AdSense integration (ca-pub-4771738317948218)
