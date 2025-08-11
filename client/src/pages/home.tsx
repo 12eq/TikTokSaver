@@ -82,18 +82,7 @@ export default function Home() {
         {/* Enhanced Hero Section */}
         <div className="max-w-6xl mx-auto text-center mb-20">
           <div className="mb-12">
-            {/* Hero Icon with Animation */}
-            <div className="relative inline-block mb-8">
-              <div className="neo-glass rounded-3xl p-10 transform hover:scale-105 transition-all duration-500">
-                <div className="relative">
-                  <Download className="w-24 h-24 text-transparent bg-gradient-to-br from-pink-400 via-purple-500 to-violet-600 bg-clip-text drop-shadow-lg" />
-                  <div className="absolute inset-0 bg-gradient-to-br from-pink-400/20 to-violet-600/20 rounded-full blur-xl"></div>
-                </div>
-              </div>
-              {/* Floating particles */}
-              <div className="absolute top-2 right-2 w-3 h-3 bg-pink-400 rounded-full animate-ping"></div>
-              <div className="absolute bottom-4 left-4 w-2 h-2 bg-violet-400 rounded-full animate-pulse animation-delay-1000"></div>
-            </div>
+
             
             <h1 className="text-7xl md:text-8xl font-black mb-8 leading-none">
               <span className="text-transparent bg-gradient-to-r from-white via-pink-200 via-purple-200 to-violet-200 bg-clip-text drop-shadow-2xl">
