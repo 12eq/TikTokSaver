@@ -38,41 +38,53 @@ export default function Home() {
 
       {/* Header */}
       <header className="relative z-10 p-6">
-        <div className="max-w-4xl mx-auto flex justify-between items-center">
-          {/* Logo/Title */}
-          <div className={`flex items-center space-x-3 ${isRTL ? 'space-x-reverse' : ''}`}>
-            <div className="w-12 h-12 glass rounded-2xl flex items-center justify-center">
-              <FaTiktok className="text-xl text-white" />
-            </div>
-            <div>
-              <h1 className="text-white font-bold text-lg">{t('app.title')}</h1>
-              <p className="text-white/70 text-sm">{t('app.subtitle')}</p>
+        <div className="max-w-5xl mx-auto">
+          {/* Main Header Bar */}
+          <div className="glass rounded-3xl p-6 mb-6">
+            <div className="flex justify-between items-center">
+              {/* Logo/Title */}
+              <div className={`flex items-center space-x-4 ${isRTL ? 'space-x-reverse' : ''}`}>
+                <div className="w-16 h-16 glass rounded-3xl flex items-center justify-center shadow-lg">
+                  <FaTiktok className="text-2xl text-white" />
+                </div>
+                <div>
+                  <h1 className="text-white font-bold text-2xl">{t('app.title')}</h1>
+                  <p className="text-white/80 text-base">{t('app.subtitle')}</p>
+                </div>
+              </div>
+
+              {/* Primary Controls */}
+              <div className={`flex items-center space-x-4 ${isRTL ? 'space-x-reverse' : ''}`}>
+                <LanguageToggle />
+                <ThemeToggle />
+              </div>
             </div>
           </div>
-
-          {/* Controls */}
-          <div className={`flex items-center space-x-3 ${isRTL ? 'space-x-reverse' : ''}`}>
-            <LanguageToggle />
-            <ThemeToggle />
-
-            {/* Social Links */}
-            <div className={`flex space-x-2 ${isRTL ? 'space-x-reverse' : ''}`}>
-              <a
-                href="https://tiktok.com/@247z_"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="glass rounded-xl p-3 text-white hover:bg-white/20 transition-all duration-300 hover:scale-110"
-              >
-                <FaTiktok className="w-4 h-4" />
-              </a>
-              <a
-                href="https://instagram.com/247z_"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="glass rounded-xl p-3 text-white hover:bg-white/20 transition-all duration-300 hover:scale-110"
-              >
-                <FaInstagram className="w-4 h-4" />
-              </a>
+          
+          {/* Secondary Menu Bar */}
+          <div className="glass rounded-3xl p-4">
+            <div className="flex justify-center items-center">
+              <div className={`flex space-x-3 ${isRTL ? 'space-x-reverse' : ''}`}>
+                {/* Social Links with enhanced glass effect */}
+                <a
+                  href="https://tiktok.com/@247z_"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass rounded-2xl p-4 text-white hover:bg-white/30 transition-all duration-300 hover:scale-110 hover:shadow-xl flex items-center space-x-2 rtl:space-x-reverse group"
+                >
+                  <FaTiktok className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" />
+                  <span className="font-medium">@247z_</span>
+                </a>
+                <a
+                  href="https://instagram.com/247z_"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass rounded-2xl p-4 text-white hover:bg-white/30 transition-all duration-300 hover:scale-110 hover:shadow-xl flex items-center space-x-2 rtl:space-x-reverse group"
+                >
+                  <FaInstagram className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" />
+                  <span className="font-medium">@247z_</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>

@@ -132,7 +132,25 @@ function extractVideoId(url: string): string | null {
       return pathParts[1] || null;
     }
     
-    return null;
+    // Handle @username/video/id format
+    if (pathParts.length >= 3 && pathParts[2]) {
+      return pathParts[2];
+    }
+    
+    // Handle mobile URLs like m.tiktok.com
+    if (urlObj.hostname.includes('m.tiktok.com') && pathParts.includes('v')) {
+      const videoIndex = pathParts.indexOf('v');
+      return pathParts[videoIndex + 1] || null;
+    }
+    
+    // Extract from query parameters as fallback
+    const searchParams = urlObj.searchParams;
+    const videoParam = searchParams.get('video') || searchParams.get('id');
+    if (videoParam) {
+      return videoParam;
+    }
+    
+    return url; // Return full URL as fallback
   } catch {
     return null;
   }

@@ -46,7 +46,8 @@ export function DownloadForm({ onVideoProcessed }: DownloadFormProps) {
       return;
     }
 
-    if (!url.includes('tiktok.com')) {
+    const lowerUrl = url.toLowerCase();
+    if (!lowerUrl.includes('tiktok.com')) {
       toast({
         title: "Error", 
         description: t('error.url.invalid'),

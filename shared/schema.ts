@@ -1,7 +1,13 @@
 import { z } from "zod";
 
 export const downloadRequestSchema = z.object({
-  url: z.string().url().refine((url) => url.includes('tiktok.com'), {
+  url: z.string().url().refine((url) => {
+    const lowerUrl = url.toLowerCase();
+    return lowerUrl.includes('tiktok.com') || 
+           lowerUrl.includes('vm.tiktok.com') ||
+           lowerUrl.includes('m.tiktok.com') ||
+           lowerUrl.includes('www.tiktok.com');
+  }, {
     message: "Must be a valid TikTok URL"
   })
 });

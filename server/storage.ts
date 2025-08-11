@@ -37,7 +37,8 @@ export class MemStorage implements IStorage {
 
   async clearExpiredCache(): Promise<void> {
     const now = Date.now();
-    for (const [url, cached] of this.cache.entries()) {
+    const entries = Array.from(this.cache.entries());
+    for (const [url, cached] of entries) {
       if (now - cached.cachedAt > this.CACHE_DURATION) {
         this.cache.delete(url);
       }
